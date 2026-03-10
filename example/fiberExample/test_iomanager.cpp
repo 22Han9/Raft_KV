@@ -66,7 +66,7 @@ void test_io() {
       // 注册写事件回调，只用于判断connect是否成功
       // 非阻塞的TCP套接字connect一般无法立即建立连接，要通过套接字可写来判断connect是否已经成功
       monsoon::IOManager::GetThis()->addEvent(sockfd, monsoon::WRITE, do_io_write);
-      // 注册读事件回调，注意事件是一次性的
+      // 注册读事件回调，事件是一次性的
       monsoon::IOManager::GetThis()->addEvent(sockfd, monsoon::READ, do_io_read);
     } else {
       std::cout << "connect error, errno:" << errno << ", errstr:" << strerror(errno) << std::endl;

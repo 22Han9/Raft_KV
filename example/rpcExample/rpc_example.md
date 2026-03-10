@@ -1,9 +1,6 @@
 
 # rpc_example
-
-
-
-1.库准备
+1.库
 - proctoc
 
 2.编写自己想要发送的rpc实例

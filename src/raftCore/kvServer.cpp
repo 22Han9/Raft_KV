@@ -429,7 +429,7 @@ KvServer::KvServer(int me, int maxraftstate, std::string nodeInforFileName, shor
     if (nodeIp.empty()) {
       break;
     }
-    ipPortVt.emplace_back(nodeIp, atoi(nodePortStr.c_str()));  //沒有atos方法，可以考慮自己实现
+    ipPortVt.emplace_back(nodeIp, atoi(nodePortStr.c_str()));  
   }
   std::vector<std::shared_ptr<RaftRpcUtil> > servers;
   //进行连接
@@ -456,11 +456,10 @@ KvServer::KvServer(int me, int maxraftstate, std::string nodeInforFileName, shor
   m_skipList;
   waitApplyCh;
   m_lastRequestId;
-  m_lastSnapShotRaftLogIndex = 0;  // todo:感覺這個函數沒什麼用，不如直接調用raft節點中的snapshot值？？？
+  m_lastSnapShotRaftLogIndex = 0;  
   auto snapshot = persister->ReadSnapshot();
   if (!snapshot.empty()) {
     ReadSnapShotToInstall(snapshot);
   }
-  std::thread t2(&KvServer::ReadRaftApplyCommandLoop, this);  //马上向其他节点宣告自己就是leader
-  t2.join();  //由於ReadRaftApplyCommandLoop一直不會結束，达到一直卡在这的目的
-}
+  std::thread t2(&KvServer::ReadRaftApplyCommandLoop, this);  
+  t2.join();  }
